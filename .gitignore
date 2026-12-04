@@ -1,0 +1,37 @@
+# 运行产物
+cache/
+output/
+
+# 本地数据（含历史记录、配置）
+data/
+
+# 敏感 Cookie 文件（请不要提交！）
+cookies.txt
+
+# 内置二进制（体积大、跨平台），改为按需下载
+bin/ffmpeg.exe
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+*.egg
+build/
+dist/
+*.spec
+
+# 编辑器 / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# 系统
+Thumbs.db
+.DS_Store
