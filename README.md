@@ -130,6 +130,15 @@ SoundFerry/
 
 ---
 
+## ffmpeg 从哪来
+
+这个工具依赖 ffmpeg，但仓库里没有 `bin/ffmpeg.exe`（太大 + 跨平台）。三层兜底：
+
+1. **普通用户** 什么都不用管。`pip install -r requirements.txt` 时会装 `imageio-ffmpeg`，它首次运行会自动下载一份 ffmpeg 二进制（跨平台，约 70MB），路径在 `app/core/resolver.py` 里的 `ffmpeg_exe()` 会自动 fallback 到它。
+2. **开发者打包 exe**（跑 `build.ps1`）需要 `bin/ffmpeg.exe`。两种获取方式：
+   - `启动.bat --download-ffmpeg`（自动从 gyan.dev 下载 Windows build 到 bin/）
+   - 手动去 https://www.gyan.dev/ffmpeg/builds/ 下载 `ffmpeg-release-essentials.zip`，解压后把 `ffmpeg.exe` 丢进 `bin/` 即可
+
 ## 常见问题
 
 **解析报"链接无法识别"**
